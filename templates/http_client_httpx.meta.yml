@@ -1,0 +1,25 @@
+name: HTTP Client — httpx (async)
+library: httpx
+approach: asynchronous, non-blocking, concurrent requests via asyncio
+use_when:
+  - async codebase (FastAPI, asyncio event loop already running)
+  - multiple API calls that can run in parallel
+  - high-throughput or latency-sensitive services
+avoid_when:
+  - simple synchronous scripts
+  - codebase has no async context
+  - team unfamiliar with asyncio
+placeholders:
+  BASE_URL:
+    description: The base URL of the API including version path
+    example: "https://api.example.com/v1"
+  AUTH_TOKEN:
+    description: Bearer token for authentication, leave empty string for public APIs
+    example: "my-secret-token"
+  RESOURCE_PATHS:
+    description: Comma-separated list of endpoint paths to fetch concurrently
+    example: "/users, /products, /orders"
+  TIMEOUT:
+    description: Request timeout in seconds
+    example: "10"
+    default: "10"

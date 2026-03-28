@@ -1,0 +1,25 @@
+name: HTTP Client — requests (sync)
+library: requests
+approach: synchronous, blocking, simple scripting and single-threaded use cases
+use_when:
+  - simple scripts or CLI tools with no async context
+  - single API endpoint, low request volume
+  - prototyping or quick integrations
+avoid_when:
+  - async codebase (FastAPI, asyncio)
+  - multiple parallel API calls needed
+  - high-throughput services
+placeholders:
+  BASE_URL:
+    description: The base URL of the API including version path
+    example: "https://api.example.com/v1"
+  AUTH_TOKEN:
+    description: Bearer token for authentication, leave empty string for public APIs
+    example: "my-secret-token"
+  RESOURCE_PATH:
+    description: The specific endpoint path to call
+    example: "/users"
+  TIMEOUT:
+    description: Request timeout in seconds
+    example: "10"
+    default: "10"
